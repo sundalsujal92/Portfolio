@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Loheshwari Chavan | AI Interior Designer Portfolio</title>
+    
+    <!-- Tailwind CSS + Fonts + Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #fefaf5;
+            overflow-x: hidden;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #c47a44 0%, #e4b363 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Advanced Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        @keyframes floatReverse {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(10px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideRight {
+            0% { opacity: 0; transform: translateX(-50px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideLeft {
+            0% { opacity: 0; transform: translateX(50px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 0 0 rgba(196,122,68,0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(196,122,68,0); }
+            100% { box-shadow: 0 0 0 0 rgba(196,122,68,0); }
+        }
+        @keyframes shine {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 4s ease-in-out infinite; }
+        .animate-slideUp { animation: slideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards; }
+        .animate-slideDown { animation: slideDown 0.6s ease forwards; }
+        .animate-slideRight { animation: slideRight 0.6s ease forwards; }
+        .animate-slideLeft { animation: slideLeft 0.6s ease forwards; }
+        .animate-fadeScale { animation: fadeInScale 0.5s ease forwards; }
+        .animate-glow { animation: glowPulse 2.5s infinite; }
+        .shine-text {
+            background: linear-gradient(120deg, #c47a44, #e4b363, #c47a44);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 3s linear infinite;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .opacity-zero { opacity: 0; }
+        
+        /* Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 45px -20px rgba(0,0,0,0.25);
+        }
+        .btn-hover {
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-hover:active { transform: scale(0.96); }
+        .btn-hover::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn-hover:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .container-padding { padding-left: 1rem; padding-right: 1rem; }
+            h1 { font-size: 2.5rem; }
+        }
+        
+        /* Image Fallback / Lazy smooth */
+        .project-img {
+            transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .group:hover .project-img {
+            transform: scale(1.1);
+        }
+        
+        /* Chatbot Styles Enhanced */
+        .chatbot-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+        }
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #c47a44, #e4b363);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: glowPulse 2s infinite;
+        }
+        .chat-toggle:hover { transform: scale(1.1) rotate(5deg); }
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeInScale 0.3s ease;
+            border: 1px solid rgba(196,122,68,0.2);
+        }
+        .chat-window.open { display: flex; }
+        .chat-header {
+            background: linear-gradient(135deg, #c47a44, #e4b363);
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            background: #fefaf5;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            line-height: 1.4;
+            animation: slideUp 0.3s ease;
+        }
+        .bot-message { background: #f0ede8; color: #2c2c2c; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .user-message { background: linear-gradient(135deg, #c47a44, #e4b363); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .typing-indicator { display: flex; gap: 4px; padding: 8px 12px; background: #f0ede8; border-radius: 18px; width: fit-content; }
+        .typing-indicator span { width: 8px; height: 8px; background: #b87333; border-radius: 50%; animation: bounce 1.4s infinite; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+        @media (max-width: 480px) { .chat-window { width: 310px; right: 0; bottom: 75px; } }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation with animation -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-xl shadow-md border-b border-amber-100/50 transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2 animate-slideDown opacity-zero" style="animation-fill-mode: forwards;">
+                <i class="fas fa-pen-fancy text-amber-600 text-2xl"></i>
+                <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-amber-800 to-amber-600 bg-clip-text text-transparent">LOHESHWARI</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-semibold">
+                <a href="#home" class="text-stone-700 hover:text-amber-600 transition-all duration-300 relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-amber-500 after:transition-all after:duration-300 hover:after:w-full">HOME</a>
+                <a href="#projects" class="text-stone-700 hover:text-amber-600 transition-all duration-300 relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-amber-500 after:transition-all after:duration-300 hover:after:w-full">PROJECTS</a>
+                <a href="#skills" class="text-stone-700 hover:text-amber-600 transition-all duration-300 relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-amber-500 after:transition-all after:duration-300 hover:after:w-full">EXPERTISE</a>
+                <a href="#contact" class="text-stone-700 hover:text-amber-600 transition-all duration-300 relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-amber-500 after:transition-all after:duration-300 hover:after:w-full">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with AI -->
+    <section id="home" class="pt-28 md:pt-36 pb-16 md:pb-24 px-5 max-w-7xl mx-auto relative">
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+            <div class="flex-1 space-y-5">
+                <div class="inline-flex items-center gap-2 bg-amber-100/90 backdrop-blur-sm px-4 py-2 rounded-full text-amber-800 text-sm font-bold border border-amber-200 animate-slideRight opacity-zero" style="animation-fill-mode: forwards;">
+                    <i class="fas fa-robot text-xs animate-pulse"></i> AI-ENABLED DESIGN STUDIO
+                </div>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-stone-800 animate-slideRight delay-100 opacity-zero" style="animation-fill-mode: forwards;">
+                    Loheshwari <span class="gradient-text shine-text">Chavan</span>
+                </h1>
+                <p class="text-stone-600 text-base md:text-lg max-w-xl leading-relaxed animate-slideRight delay-200 opacity-zero" style="animation-fill-mode: forwards;">
+                    Creative Interior Design student blending aesthetics with AI-powered assistance. Let's design spaces that inspire functionality and beauty.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-3 animate-slideRight delay-300 opacity-zero" style="animation-fill-mode: forwards;">
+                    <a href="#contact" class="group px-6 py-3 bg-amber-600 text-white rounded-full font-semibold shadow-lg hover:bg-amber-700 transition-all flex items-center gap-2 btn-hover"><i class="fas fa-paper-plane"></i> Start a Project</a>
+                    <a href="#projects" class="px-6 py-3 border-2 border-amber-300 text-amber-700 rounded-full font-semibold hover:bg-amber-50 transition-all flex items-center gap-2 btn-hover"><i class="fas fa-arrow-down"></i> View Portfolio</a>
+                </div>
+                <div class="flex flex-wrap gap-6 pt-4 text-stone-500 animate-slideRight delay-400 opacity-zero" style="animation-fill-mode: forwards;">
+                    <div class="flex items-center gap-2"><i class="fas fa-phone-alt text-amber-600"></i> <a href="tel:9035129318" class="hover:text-amber-700">9035129318</a></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-envelope text-amber-600"></i> <a href="mailto:luckeychavan14@gmail.com" class="hover:text-amber-700">luckeychavan14@gmail.com</a></div>
+                </div>
+                <div class="animate-slideRight delay-500 opacity-zero inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm mt-2">
+                    <i class="fas fa-microphone-alt text-amber-500 animate-pulse"></i>
+                    <span class="text-xs font-medium text-stone-600">✨ AI Design Assistant — click the chat bubble!</span>
+                </div>
+            </div>
+            <div class="flex-1 flex justify-center relative">
+                <div class="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full bg-gradient-to-br from-amber-200 via-amber-100 to-amber-50 flex items-center justify-center shadow-2xl animate-float border-4 border-white/60">
+                    <div class="text-center"><i class="fas fa-drafting-compass text-6xl md:text-8xl text-amber-700"></i><p class="mt-4 font-bold text-stone-700 text-sm md:text-base">Design · Create · Innovate</p></div>
+                </div>
+                <div class="absolute -bottom-5 -right-3 bg-white/80 rounded-full p-3 shadow-lg backdrop-blur-sm animate-float-reverse"><i class="fas fa-robot text-amber-600 text-xl"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Languages -->
+    <div class="max-w-7xl mx-auto px-5 py-8 reveal">
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-md border-l-8 border-amber-500 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-center gap-3 mb-3"><i class="fas fa-graduation-cap text-3xl text-amber-600"></i><h2 class="text-2xl font-bold">Education</h2></div>
+                <p class="font-black text-stone-800">BACHELOR OF HOME SCIENCE (RESOURCE MANAGEMENT) ID.</p>
+                <p class="text-stone-600">SPN. Doshi Women University, Ghatkopar, Mumbai</p>
+                <p class="text-sm font-semibold text-amber-600 mt-2"><i class="far fa-calendar-alt mr-1"></i> 2023 – 2025</p>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-md border-l-8 border-amber-500 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-center gap-3 mb-3"><i class="fas fa-globe text-3xl text-amber-600"></i><h2 class="text-2xl font-bold">Languages</h2></div>
+                <div class="flex flex-wrap gap-3"><span class="bg-amber-100 px-5 py-2 rounded-full font-semibold"><i class="fas fa-comment-dots mr-1 text-amber-500"></i>Hindi (Native)</span><span class="bg-amber-100 px-5 py-2 rounded-full font-semibold"><i class="fas fa-comment-dots mr-1 text-amber-500"></i>English (Fluent)</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Section with HIGH-QUALITY FALLBACK IMAGES & proper loading -->
+    <section id="projects" class="py-16 md:py-20 px-5 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <span class="text-amber-600 font-bold tracking-wide uppercase text-sm"><i class="fas fa-crown mr-1"></i> portfolio showcase</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">Featured <span class="gradient-text shine-text">Design Projects</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-amber-500 to-amber-300 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-10">
+                <!-- Residential Project -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-xl card-hover reveal">
+                    <div class="relative overflow-hidden h-60 md:h-72">
+                        <img src="https://images.pexels.com/photos/1571460/room-interior-design-furniture-sofa-1571460.jpg?auto=compress&cs=tinysrgb&w=800" alt="Modern residential interior" class="project-img w-full h-full object-cover" loading="eager" onerror="this.onerror=null; this.src='https://placehold.co/800x600/f5e6d3/c47a44?text=Residential+Design';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                        <div class="absolute top-4 left-4 bg-amber-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-md tracking-wide">RESIDENTIAL</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold flex items-center gap-2"><i class="fas fa-home text-amber-600"></i> Residential Design</h3>
+                        <p class="text-stone-600 mt-2 leading-relaxed">Full layout plan + 3D model for 1BHK, 2BHK apartments and bungalows. Focus on space optimization, lighting & material harmony.</p>
+                        <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs bg-stone-100 px-3 py-1.5 rounded-full font-medium">Space Planning</span><span class="text-xs bg-stone-100 px-3 py-1.5 rounded-full font-medium">3D Visualization</span></div>
+                    </div>
+                </div>
+                <!-- Commercial Retail -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-xl card-hover reveal">
+                    <div class="relative overflow-hidden h-60 md:h-72">
+                        <img src="https://images.pexels.com/photos/4452136/retail-store-display-clothing-rack-fashion-4452136.jpg?auto=compress&cs=tinysrgb&w=800" alt="Fashion retail concept" class="project-img w-full h-full object-cover" loading="eager" onerror="this.onerror=null; this.src='https://placehold.co/800x600/f5e6d3/c47a44?text=Retail+Store+Concept';">
+                        <div class="absolute top-4 left-4 bg-amber-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-md">RETAIL</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold flex items-center gap-2"><i class="fas fa-store text-amber-600"></i> Commercial Retail Concept</h3>
+                        <p class="text-stone-600 mt-2">Thematic fashion store design, dynamic lighting, display systems, and immersive customer journey.</p>
+                        <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs bg-stone-100 px-3 py-1.5 rounded-full font-medium">Lighting Design</span><span class="text-xs bg-stone-100 px-3 py-1.5 rounded-full font-medium">Visual Merchandising</span></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Additional micro services -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="bg-amber-50/60 rounded-xl p-4 text-center hover:scale-105 transition-all duration-300 reveal"><i class="fas fa-couch text-3xl text-amber-600 mb-2"></i><p class="font-semibold">Custom Furniture</p><small class="text-stone-500">Ergonomic & aesthetic</small></div>
+                <div class="bg-amber-50/60 rounded-xl p-4 text-center hover:scale-105 transition-all duration-300 reveal"><i class="fas fa-chalkboard-user text-3xl text-amber-600 mb-2"></i><p class="font-semibold">Mood board dev</p><small class="text-stone-500">Concept storytelling</small></div>
+                <div class="bg-amber-50/60 rounded-xl p-4 text-center hover:scale-105 transition-all duration-300 reveal"><i class="fas fa-draw-polygon text-3xl text-amber-600 mb-2"></i><p class="font-semibold">2D + 3D Drafting</p><small class="text-stone-500">AutoCAD, SketchUp, 3Ds MAX</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-16 md:py-20 px-5 max-w-7xl mx-auto">
+        <div class="text-center mb-10 reveal"><h2 class="text-3xl md:text-4xl font-bold">Core <span class="gradient-text">Expertise</span></h2><p class="text-stone-500 mt-2">Tools & design proficiencies</p></div>
+        <div class="flex flex-wrap justify-center gap-3 reveal">
+            <span class="bg-white border border-amber-200 px-4 py-2 rounded-full text-sm shadow-sm hover:bg-amber-50 transition-all"><i class="fas fa-chart-line mr-1 text-amber-500"></i> Space Planning</span>
+            <span class="bg-white border border-amber-200 px-4 py-2 rounded-full text-sm shadow-sm hover:bg-amber-50 transition-all"><i class="fas fa-cube mr-1 text-amber-500"></i> 2D & 3D Visualization</span>
+            <span class="bg-white border border-amber-200 px-4 py-2 rounded-full text-sm shadow-sm hover:bg-amber-50 transition-all"><i class="fas fa-palette mr-1 text-amber-500"></i> Color Theory & Materials</span>
+            <span class="bg-white border border-amber-200 px-4 py-2 rounded-full text-sm shadow-sm hover:bg-amber-50 transition-all"><i class="fas fa-plug mr-1 text-amber-500"></i> Electrical/Plumbing Basic</span>
+            <span class="bg-white border border-amber-200 px-4 py-2 rounded-full text-sm shadow-sm hover:bg-amber-50 transition-all"><i class="fas fa-chair mr-1 text-amber-500"></i> Furniture Design</span>
+            <span class="bg-white border border-amber-200 px-4 py-2 rounded-full text-sm shadow-sm hover:bg-amber-50 transition-all"><i class="fas fa-chalkboard mr-1 text-amber-500"></i> Mood Boards</span>
+            <span class="bg-white border border-amber-200 px-4 py-2 rounded-full text-sm shadow-sm hover:bg-amber-50 transition-all"><i class="fas fa-laptop-code mr-1 text-amber-500"></i> AutoCAD · SketchUp · 3Ds MAX</span>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 md:py-20 px-5 bg-stone-900 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="reveal"><i class="fas fa-paintbrush-pencil text-5xl text-amber-400 mb-5 animate-float"></i><h2 class="text-3xl md:text-5xl font-bold mb-4">Let's <span class="text-amber-400">Create</span> Together</h2><p class="text-stone-300 text-base md:text-lg mb-8">Have a project? Reach out for design consultations.</p>
+            <div class="flex flex-wrap justify-center gap-5 text-stone-200 mb-8">
+                <a href="tel:9035129318" class="flex items-center gap-3 bg-stone-800/70 px-5 py-3 rounded-2xl backdrop-blur-sm hover:bg-amber-700 transition-all"><i class="fas fa-phone-alt text-amber-400 text-xl"></i><div><p class="text-xs opacity-80">Call</p><p class="font-semibold">+91 9035129318</p></div></a>
+                <a href="mailto:luckeychavan14@gmail.com" class="flex items-center gap-3 bg-stone-800/70 px-5 py-3 rounded-2xl backdrop-blur-sm hover:bg-amber-700 transition-all"><i class="fas fa-envelope text-amber-400 text-xl"></i><div><p class="text-xs opacity-80">Email</p><p class="font-semibold">luckeychavan14@gmail.com</p></div></a>
+                <a href="#" id="instaLink" class="flex items-center gap-3 bg-stone-800/70 px-5 py-3 rounded-2xl backdrop-blur-sm hover:bg-amber-700 transition-all"><i class="fab fa-instagram text-amber-400 text-xl"></i><div><p class="text-xs opacity-80">Instagram</p><p class="font-semibold">@loheshwari.design</p></div></a>
+            </div></div>
+            <hr class="border-stone-700 my-6"><p class="text-stone-400 text-sm">© 2025 Loheshwari Chavan — AI-Enhanced Interior Design Portfolio</p>
+        </div>
+    </section>
+
+    <!-- AI Chatbot Enhanced -->
+    <div class="chatbot-container">
+        <div class="chat-toggle" id="chatToggle"><i class="fas fa-comment-dots text-white text-2xl"></i></div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header flex justify-between items-center"><span><i class="fas fa-robot mr-2"></i> Design Assistant</span><i class="fas fa-times cursor-pointer hover:rotate-90 transition" id="closeChat"></i></div>
+            <div class="chat-messages" id="chatMessages"><div class="message bot-message">✨ Hi! I'm Loheshwari's AI assistant. Ask about residential projects, skills, or design consultation!</div></div>
+            <div class="chat-input-area flex p-3 gap-2 bg-white"><input type="text" class="chat-input flex-1 p-2 border rounded-full px-4" id="chatInput" placeholder="Ask anything..."><button class="send-btn bg-amber-600 w-10 h-10 rounded-full" id="sendMsg"><i class="fas fa-paper-plane text-white"></i></button></div>
+        </div>
+    </div>
+
+    <script>
+        // Chatbot functionality
+        const chatToggle = document.getElementById('chatToggle'), chatWindow = document.getElementById('chatWindow'), closeChat = document.getElementById('closeChat');
+        const sendBtn = document.getElementById('sendMsg'), chatInput = document.getElementById('chatInput'), chatMessages = document.getElementById('chatMessages');
+        chatToggle.onclick = () => chatWindow.classList.toggle('open');
+        closeChat.onclick = () => chatWindow.classList.remove('open');
+        function addMessage(text, isUser = false) { const div = document.createElement('div'); div.className = `message ${isUser ? 'user-message' : 'bot-message'}`; div.innerText = text; chatMessages.appendChild(div); chatMessages.scrollTop = chatMessages.scrollHeight; }
+        function showTyping(cb) { const typing = document.createElement('div'); typing.className = 'typing-indicator'; typing.innerHTML = '<span></span><span></span><span></span>'; chatMessages.appendChild(typing); chatMessages.scrollTop = chatMessages.scrollHeight; setTimeout(() => { typing.remove(); cb(); }, 900); }
+        function getReply(msg) { const m = msg.toLowerCase(); if (m.includes('project')||m.includes('residential')) return "🏠 I've designed 1BHK, 2BHK, bungalows with space optimization & lighting. Also retail store concepts!"; if (m.includes('skill')||m.includes('software')) return "🎨 Core: AutoCAD, SketchUp, 3Ds MAX, color theory, mood boards, furniture design."; if (m.includes('contact')) return "📞 Call 9035129318 or email luckeychavan14@gmail.com — I'll respond fast!"; if (m.includes('hello')||m.includes('hi')) return "Hello! Need interior design inspiration? Ask me anything."; return "💡 I can share insights about residential/commercial design, materials, 3D visualization, or connect you with Loheshwari!"; }
+        function handleSend() { const msg = chatInput.value.trim(); if(!msg) return; addMessage(msg, true); chatInput.value = ''; showTyping(() => addMessage(getReply(msg), false)); }
+        sendBtn.onclick = handleSend; chatInput.onkeypress = (e) => { if(e.key === 'Enter') handleSend(); };
+        document.getElementById('instaLink')?.addEventListener('click', (e) => { e.preventDefault(); alert("📸 Follow @loheshwari.design on Instagram for daily design inspiration!"); });
+        // Scroll reveal + Navbar
+        const reveals = document.querySelectorAll('.reveal');
+        function revealOnScroll() { reveals.forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active'); }); }
+        window.addEventListener('scroll', revealOnScroll); revealOnScroll();
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => { if(window.scrollY > 50) navbar.classList.add('bg-white/95','shadow-lg'); else navbar.classList.remove('bg-white/95','shadow-lg'); });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const target = this.getAttribute('href'); if(target === "#") return; const el = document.querySelector(target); if(el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); } }); });
+        console.log("Portfolio fully animated, images secured, mobile optimized, AI chat active");
+    </script>
+</body>
+</html>
